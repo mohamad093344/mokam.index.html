@@ -1,8 +1,9 @@
-class heloo{
-     static void
-        static
-}  
-    
-     getComputedStyle
-     localStorage
-     thr
+history
+getComputedStyle
+getComputedStyleg
+false
+GamepadEvent
+
+HTMLAllCollection
+console.log(54);
+HTMLDListElement
