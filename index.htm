@@ -1,16 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>فروشگاه لباس | Fashionista</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap');
+
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #ff4081;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover::after {
+      width: 60%;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #ff4081;
+      letter-spacing: 3px;
+    }
+
+    img {
+      background: #c3cfe2;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .btn-primary {
+      background: #ff4081;
+      color: white;
+      padding: 14px 35px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 15px rgba(255, 64, 129, 0.5);
+      transition: background 0.4s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e73370;
+      box-shadow: 0 8px 20px rgba(231, 51, 112, 0.7);
+      transform: scale(1.05);
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      cursor: pointer;
+    }
+
+    .hero-image img:hover {
+      transform: rotateY(15deg) scale(1.05);
+      box-shadow: 0 15px 40px rgba(255, 64, 129, 0.7);
+    }
+
+    /* محصولات */
+
+    .products {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(255, 64, 129, 0.4);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.4rem;
+      color: #ff4081;
+    }
+
+    .product-info p {
+      color: #777;
+      font-size: 1rem;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .product-info .price {
+      margin-top: 12px;
+      font-weight: 700;
+      color: #222;
+      font-size: 1.2rem;
+    }
+
+    /* افکت گاز دادن اگزوز روی هاور */
+
+    .exhaust-flame {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      width: 40px;
+      height: 80px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: url('https://i.ibb.co/8j91C8H/flame.png') no-repeat center center;
+      background-size: contain;
+      filter: drop-shadow(0 0 8px #ff4081);
+      animation: flame-flicker 0.8s infinite alternate;
+    }
+
+    .product-card:hover .exhaust-flame {
+      opacity: 1;
+    }
+
+    @keyframes flame-flicker {
+      0% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 8px #ff4081);
+      }
+
+      100% {
+        transform: translateY(-10px) scale(1.1);
+        filter: drop-shadow(0 0 12px #ff6aa1);
+      }
+    }
+
+    /* بخش تماس */
+
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+    }
+
+    /* ریسپانسیو */
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        padding: 30px 20px;
+      }
+
+      .hero-text,
+      .hero-image {
+        flex: unset;
+        width: 100%;
+      }
+
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+
+      .products {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .product-card img {
+        height: 220px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <p>Lorem ipsum dolor sit amet.</p>
-    <p>Lorem ipsum dolor sit amet.</p>
-    <p>Lorem ipsum dolor sit amet.</p>
-    <p>Lorem ipsum dolor sit amet.</p>
-    <p>Lorem ipsum dolor sit amet.</p>
+
+  <header>
+    <h1>Fashionista</h1>
+    <nav>
+      <a href="#products">محصولات</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="معرفی فروشگاه">
+      <div class="hero-text">
+        <h2>لباس‌های مدرن و شیک برای شما</h2>
+        <p>جدیدترین مدل‌های لباس با کیفیت عالی و قیمت مناسب. هم‌اکنون خرید کنید و استایل خود را متحول کنید.</p>
+        <button class="btn-primary"
+          onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <img src="nody---برنامه_ها--1741132224.jpg" alt="لباس مدرن و شیک" />
+      </div>
+    </section>
+
+    <section id="products" aria-label="محصولات فروشگاه">
+      <h2 style="text-align:center; margin-bottom: 40px; color:#ff4081;">محصولات ما</h2>
+
+      <div class="products">
+
+        <div class="product-card" tabindex="0">
+          <img src="nody-دانلود-طرح-لایه-باز-کت-سرمه-ای-با-فرمت-تیک-طرح-مرجع-گرافیک-ایران-1741132228.jpg"
+            alt="پیراهن مردانه شیک" />
+          <div class="exhaust-flame"></div>
+          <div class="product-info">
+            <h3>پیراهن مردانه شیک</h3>
+            <p>پارچه عالی، طراحی مدرن و مناسب برای مهمانی‌ها.</p>
+            <div class="price">۲۵۰,۰۰۰ تومان</div>
+          </div>
+        </div>
+
+        <div class="product-card" tabindex="0">
+          <img src="nody-طرح-لایه-باز-کت-شلوار-1741132218.jpg" alt="پیراهن زنانه تابستانی" />
+          <div class="exhaust-flame"></div>
+          <div class="product-info">
+            <h3>پیراهن زنانه تابستانی</h3>
+            <p>پارچه سبک و خنک با رنگ‌های شاد و طراحی زیبا.</p>
+            <div class="price">۳۲۰,۰۰۰ تومان</div>
+          </div>
+        </div>
+
+        <div class="product-card" tabindex="0">
+          <img src=" alt=" کت و شلوار رسمی" />
+          <div class="exhaust-flame"></div>
+          <div class="product-info">
+            <h3>کت و شلوار رسمی</h3>
+            <p>طرح کلاسیک و کیفیت بالا مناسب جلسات رسمی و کاری.</p>
+            <div class="price">۸۵۰,۰۰۰ تومان</div>
+          </div>
+        </div>
+
+        <div class="product-card" tabindex="0">
+          <img src=" alt=" هودی اسپرت" />
+          <div class="exhaust-flame"></div>
+          <div class="product-info">
+            <h3>هودی اسپرت</h3>
+            <p>بافت نرم و راحت، مناسب استایل روزمره.</p>
+            <div class="price">۳۸۰,۰۰۰ تومان</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <p>© 2025 Fashionista | تماس: info@fashionista.com | تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+  </footer>
+
 </body>
+
 </html>
